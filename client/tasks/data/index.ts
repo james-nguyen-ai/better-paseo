@@ -4923,14 +4923,7 @@ function firstMessagesOf(lanes: Record<LaneId, LaneModel>, read: (card: TaskCard
   return out;
 }
 
-/**
- * The lanes after the filter bar and search; pure. Hidden subtasks stay on
- * their parent's card. A running one keeps its own card only while no
- * parent's card on the board lists it, whatever lane that parent is in (one
- * waiting for input still shows its running subtasks). A waiting or failed
- * one needs a person, so it keeps its own card unless its parent's card is in
- * the same lane and already shows it.
- */
+/** The lanes after the filter bar and search. Detached tasks are not subtasks. */
 export function filterLanes(lanes: Record<LaneId, LaneModel>, filters: BoardFilters, firstMessages?: ReadonlyMap<string, string>, home?: string): Record<LaneId, LaneModel> {
   const query = filters.query.trim().toLowerCase();
   const matches = (card: TaskCard) => {
@@ -4943,16 +4936,9 @@ export function filterLanes(lanes: Record<LaneId, LaneModel>, filters: BoardFilt
   if (filters.hideSubtasks) for (const id of LANE_ORDER) for (const card of lanes[id].cards) byId.set(card.id, card);
   const hasChild = (parent: TaskCard, id: string) => parent.children.some((child) => child.id === id);
   // Whether the card has a place of its own, before history folds into it.
-  const shown = (card: TaskCard) => {
-    if (!matches(card)) return false;
-    // A detached card's former parent is history: it is a task of its own.
-    if (!filters.hideSubtasks || card.parent === null || card.parent.detached) return true;
-    if (card.status !== "running" && card.status !== "needs_input" && card.status !== "failed") return false;
-    // A parent left on the board shows it as a row, or its own parent does.
-    const parent = byId.get(card.parent.id);
-    if (!parent || !matches(parent) || !hasChild(parent, card.id)) return true;
-    return card.status === "running" ? false : parent.lane !== card.lane;
-  };
+  // A detached card's former parent is history: it is a task of its own.
+  const shown = (card: TaskCard) => matches(card) &&
+    (!filters.hideSubtasks || card.parent === null || card.parent.detached);
   // Historical links are used only for display when both cards are archived,
   // and only onto a parent card that is itself on the board: one folded into
   // its own parent's row would hide the child with it.
