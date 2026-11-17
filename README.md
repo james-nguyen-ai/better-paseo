@@ -782,8 +782,8 @@ subscription, and the board's code is not fetched. Its options are listed under
   board toolbar does, and closes the dialog.
 - The bar ends with the done window (24h, 7d, ∞), switches for subtasks, the archived lane and
   groups with no tasks, the sort and the lane width; a pointer resting on a control shows
-  what it does. With subtasks hidden, a subtask folds into its parent's card, but running, waiting
-  and failed ones keep their own card unless the parent's card is in the same lane. Sort by
+  what it does. With subtasks hidden, attached subtasks do not get separate cards, even when
+  waiting or failed or when their parent is filtered out. Their parent can still show their status. Sort by
   workspace, project, branch, folder, title, created, updated, context or duration; the sort covers
   the cards already loaded.
 - Keys on desktop and web: J/K or ↑/↓ within a lane, H/L or ←/→ across lanes, Enter opens the
@@ -929,7 +929,7 @@ agent API is required.
 | Cards | Labels shown | 2 | 1, 2, 3 or all before the rest fold into +N. |
 | Board | Done lane window | Last 24 hours | Last 24 hours, last 7 days or all, for Done and Archived. The board's own window control changes only that board. |
 | Board | Lane width | Default | Narrow (260–280pt), Default (300–340pt) or Wide (340–400pt) on desktop, web and tablets, the same choice as the board's lane width menu; a board too narrow for them scrolls the lanes sideways. Phones show one lane at a time and hide this option. |
-| Board | Show subtasks | On | Off, subtasks fold into their parent's card; running, waiting and failed ones keep their own card unless the parent's card is in the same lane. The toolbar switch changes only that board. |
+| Board | Show subtasks | On | Off, attached subtasks do not get separate cards, even when waiting or failed or their parent is filtered out; their parent can still show their status. The toolbar switch changes only that board. |
 | Board | Show groups with no tasks | On | The filters and the sidebar list every agent, label, project and workspace in Paseo, with 0 where the board has none, including Done and Archived. Also a switch on the toolbar. |
 | Sidebar | Sidebar entry count | Waiting · Running · Review | Or Waiting only, or hidden. |
 | Phone | Use minimal cards on phones | Off | On, phones draw the Minimal card whatever the density. |
